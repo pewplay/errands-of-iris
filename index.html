@@ -1,42 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Errands of Iris</title>
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    overflow: hidden;
-    background: #000;
-  }
-  body {
-    position: relative;
-    touch-action: none;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  canvas {
-    /* size set from JS (letterboxed to the window, see game.js onresize) */
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    display: block;
-    touch-action: none;
-    outline: none;
-    image-rendering: pixelated;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Errands of Iris</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="c"></canvas>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="Errands of Iris play area">
+      <header id="head">
+        <div class="stat"><span class="stat-label">Dust</span><span id="stat-dust" class="stat-value">0</span></div>
+        <div class="stat grow">
+          <span class="stat-label">Momentum <span id="stat-speed">100%</span></span>
+          <div id="momentum" role="meter" aria-label="Momentum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="momentum-fill"></div><div id="momentum-stall"></div></div>
+        </div>
+        <div class="stat"><span class="stat-label">Depth</span><span id="stat-depth" class="stat-value">0 m</span></div>
+        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+        <div class="topbar">
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="stage">
+        <canvas id="game" role="img" aria-label="Side view of the underground. Your unicorn drills through sand and clay collecting rainbow dust; dense star patches restore momentum."></canvas>
+        <div id="banner" aria-hidden="true"></div>
+      </div>
+
+      <p id="hint">You always move forward — <strong>steer</strong> with <strong>arrow keys / WASD</strong> or <strong>drag</strong>. Sand is kind, hatched clay eats momentum, and only <strong>dense star patches</strong> of rainbow dust give it back. Resurface to grow the rainbow; come up a good stretch from your entry hole for a <strong>double rainbow</strong>.</p>
+      <p id="live" class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2a1a4a"/><path d="M6 40a20 20 0 0 1 40 0" fill="none" stroke="#e5484d" stroke-width="4"/><path d="M11 40a15 15 0 0 1 30 0" fill="none" stroke="#f5a623" stroke-width="4"/><path d="M16 40a10 10 0 0 1 20 0" fill="none" stroke="#3fae5a" stroke-width="4"/><path d="M21 40a5 5 0 0 1 10 0" fill="none" stroke="#2e7fd9" stroke-width="4"/><rect y="40" width="52" height="12" fill="#5d3d22"/><path d="M14 46c6 3 18 3 24 0" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Errands of Iris</h1>
+            <p class="pp-start-lead">Iris, goddess of the rainbow, can only travel by rainbow — and the bridge has faded. Dive horn-first underground, scoop up the buried rainbow dust and grow her a new one.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 150" aria-hidden="true"><rect width="480" height="68" fill="#8ec9ee"/><path d="M52 68a78 78 0 0 1 156 0" fill="none" stroke="#e5484d" stroke-width="10"/><path d="M66 68a64 64 0 0 1 128 0" fill="none" stroke="#f5a623" stroke-width="10"/><path d="M80 68a50 50 0 0 1 100 0" fill="none" stroke="#ffd166" stroke-width="10"/><path d="M94 68a36 36 0 0 1 72 0" fill="none" stroke="#3fae5a" stroke-width="10"/><path d="M108 68a22 22 0 0 1 44 0" fill="none" stroke="#2e7fd9" stroke-width="10"/><rect y="64" width="480" height="9" fill="#3fae5a"/><rect y="73" width="480" height="77" fill="#8a5a33"/><ellipse cx="392" cy="112" rx="58" ry="16" fill="#6e4525"/><path d="M352 100l80 24M368 96l80 24" stroke="#54341b" stroke-width="3"/><ellipse cx="92" cy="128" rx="46" ry="13" fill="#7c4a26"/><path d="M60 118l64 20M74 114l64 20" stroke="#54341b" stroke-width="3"/><path d="M66 70c26 40 84 48 138 30 30-10 42-6 58 4" fill="none" stroke="#3a2413" stroke-width="15" stroke-linecap="round"/><path d="M66 70c26 40 84 48 138 30 30-10 42-6 58 4" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/><g fill="#fff3b0"><path d="M140 104l3 6.4 6.4 3-6.4 3-3 6.4-3-6.4-6.4-3 6.4-3z"/><path d="M188 114l2.4 5 5 2.4-5 2.4-2.4 5-2.4-5-5-2.4 5-2.4z"/><path d="M112 90l2.2 4.6 4.6 2.2-4.6 2.2-2.2 4.6-2.2-4.6-4.6-2.2 4.6-2.2z"/></g><g transform="translate(282,100) rotate(16)"><path d="M-22 -2c-10-4-18-2-24 4M-22 2c-10 0-17 3-21 9" stroke="#e5489d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-22 0c-9-2-16 1-20 6" stroke="#2e9fd9" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse rx="21" ry="12" fill="#ffffff"/><path d="M12 8l8 9M-12 9l-9 8" stroke="#e9e4f5" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="-9" r="10" fill="#ffffff"/><ellipse cx="28" cy="-5" rx="7" ry="5" fill="#ffffff"/><path d="M24 -17l13 -11-3 15z" fill="#ffd166"/><path d="M14 -16c-8-7-18-6-24 0M15 -12c-8-5-16-4-22 1" stroke="#e5489d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M16 -14c-7-6-15-6-21-2" stroke="#2e9fd9" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="21" cy="-10" r="2" fill="#23232e"/></g></svg>
+            <h2 class="pp-mode-title">Dig, gather, resurface</h2>
+            <p class="pp-mode-text">You always move forward; you only steer. Momentum fades as you dig — <strong>hatched clay</strong> drains it fast, only <strong>dense star patches</strong> win it back. Dig deeper for richer dust, or turn for the surface before you stall. <strong>Swift errand</strong> drains faster and scores <strong>×1.5</strong>.</p>
+            <div class="pp-seg" role="group" aria-label="Mode">
+              <button type="button" data-mode="gentle">Gentle</button>
+              <button type="button" data-mode="classic">Classic</button>
+              <button type="button" data-mode="swift">Swift ×1.5</button>
+            </div>
+            <button id="btn-play" class="pp-btn primary" type="button">Dive in</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2a1a4a"/><path d="M6 40a20 20 0 0 1 40 0" fill="none" stroke="#e5484d" stroke-width="4"/><path d="M11 40a15 15 0 0 1 30 0" fill="none" stroke="#f5a623" stroke-width="4"/><path d="M16 40a10 10 0 0 1 20 0" fill="none" stroke="#3fae5a" stroke-width="4"/><path d="M21 40a5 5 0 0 1 10 0" fill="none" stroke="#2e7fd9" stroke-width="4"/><rect y="40" width="52" height="12" fill="#5d3d22"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Errands of Iris</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Same seed again</button>
+          <button id="ov-tertiary" class="pp-btn" type="button">Main menu</button>
+        </div>
+      </div>
+    </div>
+  </main>
   <script src="game.js"></script>
 </body>
 </html>
