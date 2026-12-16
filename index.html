@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#f7c98b">
   <title>Errands of Iris</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -12,30 +12,27 @@
 <body>
   <main id="app">
     <section id="play" class="hidden" aria-label="Errands of Iris play area">
-      <header id="head">
-        <div class="stat"><span class="stat-label">Dust</span><span id="stat-dust" class="stat-value">0</span></div>
-        <div class="stat grow">
-          <span class="stat-label">Momentum <span id="stat-speed">100%</span></span>
-          <div id="momentum" role="meter" aria-label="Momentum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="momentum-fill"></div><div id="momentum-stall"></div></div>
-        </div>
-        <div class="stat"><span class="stat-label">Depth</span><span id="stat-depth" class="stat-value">0 m</span></div>
-        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
-        <div class="topbar">
-          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-          </button>
-          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </header>
+      <div id="hud-mode">
+        <div class="mode-name" id="hud-mode-name">Classic</div>
+        <div class="mode-sub">Depth <span id="stat-depth">0 m</span></div>
+      </div>
+      <div id="scoreboard" aria-label="Run status">
+        <div class="sb-cell sb-score-cell"><span class="sb-label">Score</span><span class="sb-value" id="stat-score">0</span></div>
+        <div class="sb-cell sb-dust"><span class="sb-label">Rainbow dust</span><span class="sb-value" id="stat-dust">0</span></div>
+      </div>
+      <div id="momentum-panel">
+        <div class="mom-head"><span>Momentum</span><span id="stat-speed">100%</span></div>
+        <div id="momentum" role="meter" aria-label="Momentum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="momentum-fill"></div><div id="momentum-stall"></div></div>
+        <div class="mom-foot">Star patches give it back · hatched clay eats it</div>
+      </div>
+      <div id="drag-ring" class="hidden" aria-hidden="true"><div id="drag-knob"></div></div>
 
       <div id="stage">
         <canvas id="game" role="img" aria-label="Side view of the underground. Your unicorn drills through sand and clay collecting rainbow dust; dense star patches restore momentum."></canvas>
         <div id="banner" aria-hidden="true"></div>
       </div>
 
-      <p id="hint">You always move forward — <strong>steer</strong> with <strong>arrow keys / WASD</strong> or <strong>drag</strong>. Sand is kind, hatched clay eats momentum, and only <strong>dense star patches</strong> of rainbow dust give it back. Resurface to grow the rainbow; come up a good stretch from your entry hole for a <strong>double rainbow</strong>.</p>
+      <p id="hint">You always move forward — <strong>steer</strong> with <strong>arrow keys / WASD</strong> or <strong>drag anywhere</strong>. Resurface a good stretch from your entry hole for a <strong>double rainbow</strong>. The red button top-right is fullscreen.</p>
       <p id="live" class="sr-only" aria-live="polite"></p>
     </section>
 
@@ -45,7 +42,7 @@
           <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2a1a4a"/><path d="M6 40a20 20 0 0 1 40 0" fill="none" stroke="#e5484d" stroke-width="4"/><path d="M11 40a15 15 0 0 1 30 0" fill="none" stroke="#f5a623" stroke-width="4"/><path d="M16 40a10 10 0 0 1 20 0" fill="none" stroke="#3fae5a" stroke-width="4"/><path d="M21 40a5 5 0 0 1 10 0" fill="none" stroke="#2e7fd9" stroke-width="4"/><rect y="40" width="52" height="12" fill="#5d3d22"/><path d="M14 46c6 3 18 3 24 0" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Errands of Iris</h1>
-            <p class="pp-start-lead">Iris, goddess of the rainbow, can only travel by rainbow — and the bridge has faded. Dive horn-first underground, scoop up the buried rainbow dust and grow her a new one.</p>
+            <p class="pp-start-lead">Iris, goddess of the rainbow, can only travel by rainbow — and the bridge has faded. Dive horn-first underground, scoop up the buried rainbow dust and grow her a new one. You always move forward — just steer, by keys or drag.</p>
           </div>
         </header>
         <div class="pp-modes">
@@ -79,6 +76,17 @@
           <button id="ov-tertiary" class="pp-btn" type="button">Main menu</button>
         </div>
       </div>
+    </div>
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </main>
   <script src="game.js"></script>
