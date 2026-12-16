@@ -41,6 +41,7 @@
     dust: $('stat-dust'), speed: $('stat-speed'), depth: $('stat-depth'), score: $('stat-score'),
     momentum: $('momentum'), momentumFill: $('momentum-fill'), momentumStall: $('momentum-stall'),
     btnPlay: $('btn-play'), btnPause: $('btn-pause'), btnSound: $('btn-sound'), record: $('record'),
+    btnFs: $('btn-fullscreen'), hudModeName: $('hud-mode-name'), dragRing: $('drag-ring'), dragKnob: $('drag-knob'),
     overlay: $('overlay'), ovTitle: $('ov-title'), ovName: $('ov-name'), ovText: $('ov-text'),
     ovPrimary: $('ov-primary'), ovSecondary: $('ov-secondary'), ovTertiary: $('ov-tertiary')
   };
@@ -201,6 +202,29 @@
       g.beginPath(); g.ellipse(0, 0, b.rx, b.ry, 0, 0, Math.PI * 2); g.stroke();
       g.restore();
     });
+    // pebbles, roots and fossil spirals in the earth
+    for (var pb = 0; pb < 260; pb++) {
+      var px2 = rng() * WORLD_W, py2 = 90 + rng() * (MAX_DEPTH - 160);
+      g.fillStyle = rng() < 0.5 ? 'rgba(255,226,180,0.16)' : 'rgba(46,26,12,0.20)';
+      g.beginPath(); g.ellipse(px2, py2, 6 + rng() * 13, 4 + rng() * 7, rng() * 3, 0, Math.PI * 2); g.fill();
+    }
+    g.strokeStyle = 'rgba(70,42,18,0.5)'; g.lineWidth = 3.4; g.lineCap = 'round';
+    for (var rt = 0; rt < 42; rt++) {
+      var rx3 = rng() * WORLD_W, len = 60 + rng() * 150;
+      g.beginPath(); g.moveTo(rx3, 6);
+      g.quadraticCurveTo(rx3 + (rng() * 70 - 35), len * 0.55, rx3 + (rng() * 110 - 55), len);
+      g.stroke();
+    }
+    g.strokeStyle = 'rgba(255,240,210,0.26)'; g.lineWidth = 3;
+    for (var fs2 = 0; fs2 < 16; fs2++) {
+      var fx = rng() * WORLD_W, fy = 420 + rng() * 820;
+      g.beginPath();
+      for (var fa = 0; fa < Math.PI * 5; fa += 0.35) {
+        var fr = 2 + fa * 2.6, fpx = fx + Math.cos(fa) * fr, fpy = fy + Math.sin(fa) * fr;
+        if (fa === 0) g.moveTo(fpx, fpy); else g.lineTo(fpx, fpy);
+      }
+      g.stroke();
+    }
     // rock floor
     g.fillStyle = '#4c4356';
     g.beginPath(); g.moveTo(0, MAX_DEPTH + 140);
@@ -251,6 +275,7 @@
     newRun(mode, seed == null ? (Math.floor(Math.random() * 900000) + 100000) : seed);
     els.start.classList.add('hidden');
     els.play.classList.remove('hidden');
+    document.body.classList.add('playing');
     hideOverlay();
     phase = 'playing';
     resize();
@@ -262,6 +287,7 @@
     hideOverlay();
     els.play.classList.add('hidden');
     els.start.classList.remove('hidden');
+    document.body.classList.remove('playing');
     syncRecord();
   }
 
@@ -474,6 +500,7 @@
     if (force) hudCache = {};
     var cfg = MODES[S.mode];
     var pct = Math.round(clamp(S.speed / MAX_SPEED, 0, 1) * 100);
+    setText(els.hudModeName, 'mode', MODES[S.mode].label + (S.mode === 'swift' ? ' ×1.5' : ''));
     setText(els.dust, 'dust', String(S.dust));
     setText(els.speed, 'speed', pct + '%');
     setText(els.depth, 'depth', Math.round(Math.max(0, S.y) / 10) + ' m');
@@ -590,8 +617,8 @@
     var dark = isDark();
     // sky
     var sky = g.createLinearGradient(0, 0, 0, view.h);
-    if (dark) { sky.addColorStop(0, '#1c1440'); sky.addColorStop(0.55, '#3a2566'); sky.addColorStop(1, '#5d3a63'); }
-    else { sky.addColorStop(0, '#7ec3ee'); sky.addColorStop(0.6, '#bfe6f7'); sky.addColorStop(1, '#e8f7ee'); }
+    if (dark) { sky.addColorStop(0, '#241a4a'); sky.addColorStop(0.55, '#5d3560'); sky.addColorStop(1, '#a85a4a'); }
+    else { sky.addColorStop(0, '#7ec3ee'); sky.addColorStop(0.55, '#cdeef5'); sky.addColorStop(0.85, '#fbe3b8'); sky.addColorStop(1, '#f7c98b'); }
     g.fillStyle = sky; g.fillRect(0, 0, view.w, view.h);
     if (!S) return;
 
@@ -631,6 +658,18 @@
       g.ellipse(cl[0] + 42 * cl[2], cl[1] + 5, 44 * cl[2], 15 * cl[2], 0, 0, Math.PI * 2);
       g.ellipse(cl[0] - 46 * cl[2], cl[1] + 6, 40 * cl[2], 14 * cl[2], 0, 0, Math.PI * 2);
       g.fill();
+    });
+    // Iris's faded bridge, faint in the dawn sky + birds
+    drawRainbow(g, 1980, -6, 560, 430, 1, dark ? 0.16 : 0.22);
+    g.strokeStyle = dark ? 'rgba(253,241,222,0.7)' : 'rgba(58,36,19,0.55)';
+    g.lineWidth = 3; g.lineCap = 'round';
+    [[640, -252], [706, -232], [1500, -262], [1572, -240]].forEach(function (b) {
+      if (b[0] < left - 60 || b[0] > right + 60) return;
+      var flap = reducedMotion ? 0 : Math.sin(S.t * 6 + b[0]) * 4;
+      g.beginPath();
+      g.moveTo(b[0] - 15, b[1] + flap); g.quadraticCurveTo(b[0] - 5, b[1] - 7, b[0], b[1]);
+      g.quadraticCurveTo(b[0] + 5, b[1] - 7, b[0] + 15, b[1] + flap);
+      g.stroke();
     });
     // hills + trees
     g.fillStyle = dark ? '#2c5c3a' : '#7cc98a';
@@ -827,6 +866,7 @@
   };
   document.addEventListener('keydown', function (e) {
     if (KEYMAP[e.code]) { keys[KEYMAP[e.code]] = true; if (phase === 'playing') e.preventDefault(); }
+    else if (e.code === 'Escape' && fsElement()) { /* Esc esce dal fullscreen, niente pausa */ }
     else if (e.code === 'Escape' || e.code === 'KeyP') {
       if (phase === 'playing') showPause();
       else if (phase === 'paused') resume();
@@ -843,14 +883,22 @@
   els.canvas.addEventListener('pointerdown', function (e) {
     ensureAudio();
     dragStart = { x: e.clientX, y: e.clientY };
+    if (phase === 'playing') {
+      els.dragRing.classList.remove('hidden');
+      els.dragRing.style.left = e.clientX + 'px';
+      els.dragRing.style.top = e.clientY + 'px';
+      els.dragKnob.style.transform = 'translate(-50%,-50%)';
+    }
     els.canvas.setPointerCapture && e.pointerId !== undefined && els.canvas.setPointerCapture(e.pointerId);
   });
   els.canvas.addEventListener('pointermove', function (e) {
     if (!dragStart) return;
     var dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
     if (Math.hypot(dx, dy) > 14) dragVec = { x: dx, y: dy };
+    var kd = Math.min(30, Math.hypot(dx, dy)), ka = Math.atan2(dy, dx);
+    els.dragKnob.style.transform = 'translate(calc(-50% + ' + (Math.cos(ka) * kd) + 'px), calc(-50% + ' + (Math.sin(ka) * kd) + 'px))';
   });
-  function endDrag() { dragStart = null; dragVec = null; }
+  function endDrag() { dragStart = null; dragVec = null; els.dragRing.classList.add('hidden'); }
   els.canvas.addEventListener('pointerup', endDrag);
   els.canvas.addEventListener('pointercancel', endDrag);
 
@@ -896,6 +944,31 @@
       ? 'Best ' + MODES[mode].label + ' score: ' + best + ' · saved on this device'
       : 'No rainbow yet in ' + MODES[mode].label + ' — the first one is yours to grow.';
   }
+  /* fullscreen: red button inside the game, also in the menu.
+     iPhone Safari has no element fullscreen: button hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { els.btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) els.btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  els.btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { els.btnFs.classList.add('hidden'); });
+    } catch (err) { els.btnFs.classList.add('hidden'); }
+  });
+
   syncModeButtons();
   resize();
 

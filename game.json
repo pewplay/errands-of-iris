@@ -1,1 +1,74 @@
-{"$schema":"https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json","about":"Iris, goddess of the rainbow, can only travel by rainbow — and the bridge has faded. As her unicorn you dive into the ground horn first and carve your own tunnel through sand and clay, scooping up the rainbow dust buried below.\n\nEvery run is push-your-luck. Momentum only fades as you dig: hatched clay drains it far faster than sand, your own tunnel barely at all, and only dense star patches of dust give it back. Dig deeper for richer dust and prism shards, or turn for the surface before you stall. Burst back into daylight and a rainbow grows between your two holes — come up a good stretch from where you went in and you earn a double rainbow. Three errands (Gentle, Classic and Swift at ×1.5 points), seeded undergrounds you can retry, and a best score saved on your device.","added":"2026-09-28","author":"PewPlay","category":"Arcade","controls":[{"action":"Steer the unicorn","input":"Arrow keys / WASD"},{"action":"Steer toward the drag direction","input":"Drag (touch or mouse)"},{"action":"Pause","input":"Esc / P"},{"action":"Sound on or off","input":"M"}],"cover":"cover.png","description":"Dive horn-first underground as Iris's unicorn, gather rainbow dust and grow her a rainbow bridge in this free browser game.","draft":false,"faq":[{"answer":"Yes, it is completely free and runs in your browser with nothing to install.","question":"Is Errands of Iris free to play?"},{"answer":"Yes. Drag anywhere on the scene to steer; it works in portrait and landscape.","question":"Can I play on a phone or tablet?"},{"answer":"No. Every run ends with a score: resurface to grow the rainbow yourself, or stall underground and the gathered dust floods the tunnel and washes you out.","question":"Can I lose in Errands of Iris?"},{"answer":"Yes. Dense patches are glowing stars inside a dashed ring, loose dust is small dots, clay is hatched, prism shards are white-outlined diamonds, and momentum is a labelled bar with a stall marker and a percentage — colour is never the only signal.","question":"I am colourblind. Can I still play?"}],"howToPlay":"Pick an errand and your unicorn dives in on its own, always moving forward; you only steer, with arrow keys, WASD or a drag. Collect rainbow dust for points and aim for the dense star patches, the only thing that restores momentum. The run ends when you resurface — growing the rainbow — or when momentum runs out underground and the dust washes you back out.","orientation":"any","playMode":"SinglePlayer","screenshots":["screenshots/1.png","screenshots/2.png","screenshots/3.png"],"tags":["unicorn","rainbow","digging","casual","high score","colorblind friendly"],"tips":["Steer through dense star patches whenever you can: they are the only way to win back momentum.","Avoid hatched clay, which drains momentum much faster than plain sand; your own tunnel is almost free to re-travel.","Resurfacing 42–195 m from your entry hole grows a double rainbow worth 300 extra points.","Prism shards hide deep down: each is worth 250 points and a burst of momentum.","Retry the same seed from the end panel to plan a better route through the same underground."],"title":"Errands of Iris"}
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "about": "Iris, goddess of the rainbow, can only travel by rainbow — and the bridge has faded. As her unicorn you dive into the ground horn first and carve your own tunnel through sand and clay, scooping up the rainbow dust buried below.\n\nEvery run is push-your-luck. Momentum only fades as you dig: hatched clay drains it far faster than sand, your own tunnel barely at all, and only dense star patches of dust give it back. Dig deeper for richer dust and prism shards, or turn for the surface before you stall. Burst back into daylight and a rainbow grows between your two holes — come up a good stretch from where you went in and you earn a double rainbow. The run plays full-screen over a dawn meadow and warm layered earth, with Iris's faded bridge faint in the sky. Three errands (Gentle, Classic and Swift at ×1.5 points), seeded undergrounds you can retry, and a best score saved on your device.",
+  "added": "2026-09-28",
+  "author": "PewPlay",
+  "category": "Arcade",
+  "controls": [
+    {
+      "action": "Steer the unicorn",
+      "input": "Arrow keys / WASD"
+    },
+    {
+      "action": "Steer toward the drag direction (a small ring shows the drag)",
+      "input": "Drag anywhere (touch or mouse)"
+    },
+    {
+      "action": "Pause",
+      "input": "Pause button / Esc / P (Esc exits fullscreen first)"
+    },
+    {
+      "action": "Fullscreen on or off",
+      "input": "Red button, top-right"
+    },
+    {
+      "action": "Sound on or off",
+      "input": "M"
+    }
+  ],
+  "cover": "cover.png",
+  "description": "Dive horn-first underground as Iris's unicorn, gather rainbow dust and grow her a rainbow bridge in this free browser game.",
+  "draft": false,
+  "faq": [
+    {
+      "answer": "Yes, it is completely free and runs in your browser with nothing to install.",
+      "question": "Is Errands of Iris free to play?"
+    },
+    {
+      "answer": "Yes. Drag anywhere on the scene to steer — a small, faint ring shows your drag — and it works in portrait and landscape, with momentum in a wide bar at the bottom.",
+      "question": "Can I play on a phone or tablet?"
+    },
+    {
+      "answer": "No. Every run ends with a score: resurface to grow the rainbow yourself, or stall underground and the gathered dust floods the tunnel and washes you out.",
+      "question": "Can I lose in Errands of Iris?"
+    },
+    {
+      "answer": "Yes. Dense patches are glowing stars inside a dashed ring, loose dust is small dots, clay is hatched, prism shards are white-outlined diamonds, and momentum is a labelled bar with a stall marker and a percentage — colour is never the only signal.",
+      "question": "I am colourblind. Can I still play?"
+    }
+  ],
+  "howToPlay": "Pick an errand and your unicorn dives in on its own, always moving forward; you only steer, with arrow keys, WASD or a drag. Collect rainbow dust for points and aim for the dense star patches, the only thing that restores momentum. The run ends when you resurface — growing the rainbow — or when momentum runs out underground and the dust washes you back out. Momentum sits in a wide bar at the bottom of the screen, score and dust are shown big at the top, and the red button in the top-right corner switches fullscreen on and off, in the menu too; on iPhone, where element fullscreen is not available, the button stays hidden.",
+  "orientation": "any",
+  "playMode": "SinglePlayer",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "tags": [
+    "unicorn",
+    "rainbow",
+    "digging",
+    "casual",
+    "high score",
+    "colorblind friendly"
+  ],
+  "tips": [
+    "Steer through dense star patches whenever you can: they are the only way to win back momentum.",
+    "Avoid hatched clay, which drains momentum much faster than plain sand; your own tunnel is almost free to re-travel.",
+    "Resurfacing 42–195 m from your entry hole grows a double rainbow worth 300 extra points.",
+    "Prism shards hide deep down: each is worth 250 points and a burst of momentum.",
+    "Retry the same seed from the end panel to plan a better route through the same underground."
+  ],
+  "title": "Errands of Iris"
+}
